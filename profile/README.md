@@ -5,8 +5,11 @@ untuk mata kuliah Internet of Things.
 
 Alat di lapangan menghitung jungkitan sensor tipping bucket dan mengirim satu
 paket tiap 10 menit ke server. Server mengubah jungkitan jadi milimeter hujan,
-menampilkannya di dashboard, mengirim peringatan lewat Telegram atau email, dan
-mengelompokkan intensitas hujan per jam dengan model Random Forest.
+menampilkannya di dashboard, mengirim peringatan lewat email (Telegram bisa
+dipasang), dan mengelompokkan intensitas hujan per jam dengan model Random
+Forest yang dilatih dari data penakar hujan NEA Singapura. Sebagai pembanding,
+server juga mengambil cuaca per jam dari Open-Meteo dan MET Norway di titik
+alat.
 
 Dashboard: **[ekomh29.biz.id](https://ekomh29.biz.id)**
 
@@ -14,8 +17,9 @@ Dashboard: **[ekomh29.biz.id](https://ekomh29.biz.id)**
 flowchart LR
     A["Alat rg-02 / rg-01<br/>ESP8266 / ESP32"] -- "paket tiap 10 menit" --> B["aquasense-web-api<br/>Django + PostgreSQL"]
     B --> C["Dashboard"]
-    B --> D["Peringatan<br/>Telegram / email"]
+    B --> D["Peringatan<br/>email / Telegram"]
     E["aquasense-ml<br/>data latih + evaluasi"] -. "model" .-> B
+    F["Open-Meteo<br/>MET Norway"] -. "cuaca per jam<br/>(pembanding)" .-> B
 ```
 
 ## Alat
@@ -26,6 +30,8 @@ flowchart LR
 | `rg-01` | ESP32 DevKit V1                | Cadangan |
 
 Sensornya tipping bucket dengan sensor hall A3144, 0,3510 mm per jungkitan.
+Nilai ini dicek lewat uji tuang air dan uji hujan sungguhan pada 16 Desember
+2026; hasil uji bisa dibuka dari Beranda rg-02 di dashboard.
 
 ## Repo
 
